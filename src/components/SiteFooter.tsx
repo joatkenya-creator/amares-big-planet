@@ -30,6 +30,7 @@ export function SiteFooter() {
             <a href="https://amares-big-planet.myshopify.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--sunshine)] transition-colors">Shop</a>
             <a href="mailto:partnership@amaresbigplanet.com" className="hover:text-[var(--sunshine)] transition-colors">Contact</a>
             <Link to="/privacy" className="hover:text-[var(--sunshine)] transition-colors">Privacy</Link>
+            <Link to="/affiliate" className="hover:text-[var(--sunshine)] transition-colors">Become a Partner</Link>
             <a href="https://www.youtube.com/@amaresbigplanet?sub_confirmation=1" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--sunshine)] transition-colors">Subscribe</a>
           </nav>
         </div>
