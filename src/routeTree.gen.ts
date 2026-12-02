@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SpecialHolidaysRouteImport } from './routes/special-holidays'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as MidnightRhythmRouteImport } from './routes/midnight-rhythm'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as ArticlesRouteImport } from './routes/articles'
+import { Route as AffiliateRouteImport } from './routes/affiliate'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 
@@ -25,6 +27,11 @@ const SpecialHolidaysRoute = SpecialHolidaysRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MidnightRhythmRoute = MidnightRhythmRouteImport.update({
@@ -42,6 +49,11 @@ const ArticlesRoute = ArticlesRouteImport.update({
   path: '/articles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AffiliateRoute = AffiliateRouteImport.update({
+  id: '/affiliate',
+  path: '/affiliate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -55,18 +67,22 @@ const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/affiliate': typeof AffiliateRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/donate': typeof DonateRoute
   '/midnight-rhythm': typeof MidnightRhythmRoute
+  '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/special-holidays': typeof SpecialHolidaysRoute
   '/articles/$slug': typeof ArticlesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/affiliate': typeof AffiliateRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/donate': typeof DonateRoute
   '/midnight-rhythm': typeof MidnightRhythmRoute
+  '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/special-holidays': typeof SpecialHolidaysRoute
   '/articles/$slug': typeof ArticlesSlugRoute
@@ -74,9 +90,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/affiliate': typeof AffiliateRoute
   '/articles': typeof ArticlesRouteWithChildren
   '/donate': typeof DonateRoute
   '/midnight-rhythm': typeof MidnightRhythmRoute
+  '/partners': typeof PartnersRoute
   '/privacy': typeof PrivacyRoute
   '/special-holidays': typeof SpecialHolidaysRoute
   '/articles/$slug': typeof ArticlesSlugRoute
@@ -85,27 +103,33 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/affiliate'
     | '/articles'
     | '/donate'
     | '/midnight-rhythm'
+    | '/partners'
     | '/privacy'
     | '/special-holidays'
     | '/articles/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/affiliate'
     | '/articles'
     | '/donate'
     | '/midnight-rhythm'
+    | '/partners'
     | '/privacy'
     | '/special-holidays'
     | '/articles/$slug'
   id:
     | '__root__'
     | '/'
+    | '/affiliate'
     | '/articles'
     | '/donate'
     | '/midnight-rhythm'
+    | '/partners'
     | '/privacy'
     | '/special-holidays'
     | '/articles/$slug'
@@ -113,9 +137,11 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AffiliateRoute: typeof AffiliateRoute
   ArticlesRoute: typeof ArticlesRouteWithChildren
   DonateRoute: typeof DonateRoute
   MidnightRhythmRoute: typeof MidnightRhythmRoute
+  PartnersRoute: typeof PartnersRoute
   PrivacyRoute: typeof PrivacyRoute
   SpecialHolidaysRoute: typeof SpecialHolidaysRoute
 }
@@ -134,6 +160,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/midnight-rhythm': {
@@ -155,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/articles'
       fullPath: '/articles'
       preLoaderRoute: typeof ArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/affiliate': {
+      id: '/affiliate'
+      path: '/affiliate'
+      fullPath: '/affiliate'
+      preLoaderRoute: typeof AffiliateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -188,9 +228,11 @@ const ArticlesRouteWithChildren = ArticlesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AffiliateRoute: AffiliateRoute,
   ArticlesRoute: ArticlesRouteWithChildren,
   DonateRoute: DonateRoute,
   MidnightRhythmRoute: MidnightRhythmRoute,
+  PartnersRoute: PartnersRoute,
   PrivacyRoute: PrivacyRoute,
   SpecialHolidaysRoute: SpecialHolidaysRoute,
 }
