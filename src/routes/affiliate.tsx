@@ -208,7 +208,7 @@ function Hero() {
       className="overflow-hidden py-14 sm:py-20"
       style={{ background: "var(--gradient-hero)" }}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
         <div>
           <span className="inline-block rounded-full bg-white px-5 py-2 font-bold text-[#2a2a6e] shadow-soft">
             Partner Program · for grown-ups
@@ -254,13 +254,13 @@ function Hero() {
         </div>
 
         {/* Floating visual: example link chip and example commission toast. */}
-        <div className="relative mx-auto w-full max-w-md pb-24" aria-hidden="true">
+        <div className="relative mx-auto w-full min-w-0 max-w-md pb-36" aria-hidden="true">
           <div className="rounded-[1.75rem] bg-white p-6 shadow-soft">
             <p className="text-xs font-bold uppercase tracking-wider text-[#4a4a5e]">
               Example · your partner link
             </p>
             <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border-2 border-[#BDEAF2] bg-[#f3fbfd] px-4 py-3 font-mono text-sm text-[#1a1a2e]">
-              <span className="truncate">amaresbigplanet.com/?ref=YOURCODE</span>
+              <span className="min-w-0 truncate">amaresbigplanet.com/?ref=YOURCODE</span>
               <span>⧉</span>
             </div>
             <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs font-semibold text-[#1a1a2e]">
@@ -548,7 +548,7 @@ function HowItWorks() {
       mock: (
         <Mock label="Example">
           <div className="flex items-center justify-between gap-2 rounded-xl border-2 border-[#BDEAF2] bg-white px-2.5 py-2 font-mono text-xs text-[#1a1a2e]">
-            <span className="truncate">?ref=YOURCODE</span>
+            <span className="min-w-0 truncate">?ref=YOURCODE</span>
             <span>⧉</span>
           </div>
         </Mock>
