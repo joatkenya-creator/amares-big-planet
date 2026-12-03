@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     q: "Can my rate go up?",
-    a: `Everyone starts at ${PROGRAMME.ratePct}%. There are four rates: ${PROGRAMME.ladder}. We move partners up based on their performance and confirm any change in writing.`,
+    a: `Everyone starts at ${PROGRAMME.ratePct}%. There are four rates: ${PROGRAMME.ladder}. We move partners up based on their performance and confirm any change in writing. If you reach ${PROGRAMME.maxRatePct}% Supernova within your first year, you keep ${PROGRAMME.maxRatePct}% for as long as you post at least twice a month and share a Family Connection video each quarter.`,
   },
   {
     q: "Does it cost anything, or do I have to buy?",
