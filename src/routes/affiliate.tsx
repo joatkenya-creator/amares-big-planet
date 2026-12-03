@@ -12,12 +12,14 @@ import siteLearn from "@/assets/affiliate/site-learn.webp";
  * Source (2 Dec 2026): live `affiliate_programs` row "amare" (commission_rate
  * 0.08, attribution_window_days 30, last_touch, hold_days 30) and the portal
  * terms (§2 18+, §5 basis and payouts). No minimum payout exists in the code.
+ * Rate ladder (3 Dec 2026): portal TIERS in src/portal/hub-content.ts of the
+ * JOAT repo; ambassadors move up based on performance (no set criteria yet).
  */
 const PROGRAMME = {
   id: "amare",
   ratePct: 8,
-  maxRatePct: 10, // discretionary, confirmed in writing
-  maxRateWithinMonths: 6,
+  maxRatePct: 20, // tiers set by staff based on performance, confirmed in writing
+  ladder: "8% Launch, 10% Orbit, 15% Galaxy and 20% Supernova",
   cookieDays: 30,
   holdDays: 30,
   payoutSchedule: "Monthly",
@@ -79,7 +81,7 @@ const faqs = [
   },
   {
     q: "Can my rate go up?",
-    a: `Everyone starts at ${PROGRAMME.ratePct}%. Partners whose referred sales grow may be moved to ${PROGRAMME.maxRatePct}% within their first ${PROGRAMME.maxRateWithinMonths} months. We confirm any change in writing.`,
+    a: `Everyone starts at ${PROGRAMME.ratePct}%. There are four rates: ${PROGRAMME.ladder}. We move partners up based on their performance and confirm any change in writing. If you reach ${PROGRAMME.maxRatePct}% Supernova within your first year, you keep ${PROGRAMME.maxRatePct}% for as long as you post at least twice a month and share a Family Connection video each quarter.`,
   },
   {
     q: "Does it cost anything, or do I have to buy?",
@@ -292,7 +294,7 @@ function Stats() {
     {
       v: `${PROGRAMME.ratePct}%`,
       l: "Commission",
-      s: `Up to ${PROGRAMME.maxRatePct}% within ${PROGRAMME.maxRateWithinMonths} months`,
+      s: `Up to ${PROGRAMME.maxRatePct}%, based on performance`,
     },
     { v: "Shop orders", l: "Commission applies to", s: "Amare's Big Planet shop only" },
     { v: `${PROGRAMME.cookieDays} days`, l: "Referral window", s: "When cookies are accepted" },
@@ -415,7 +417,7 @@ function Why() {
   const cards = [
     {
       title: "Simple, honest commission",
-      text: `${PROGRAMME.ratePct}% of what's paid for products in the Amare's Big Planet shop. Nothing to decode.`,
+      text: `${PROGRAMME.ratePct}% to start, rising to ${PROGRAMME.maxRatePct}%, of what's paid for products in the Amare's Big Planet shop.`,
       mock: (
         <Mock label="Example">
           <div className="space-y-2 text-sm text-[#1a1a2e]">
@@ -778,7 +780,7 @@ function AtAGlance() {
   const rows: [string, string][] = [
     [
       "Commission",
-      `${PROGRAMME.ratePct}% to start; up to ${PROGRAMME.maxRatePct}% within your first ${PROGRAMME.maxRateWithinMonths} months, confirmed in writing`,
+      `${PROGRAMME.ratePct}% to start; four rates (${PROGRAMME.ladder}), moved up based on performance and confirmed in writing`,
     ],
     [
       "Applies to",
