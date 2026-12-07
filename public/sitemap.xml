@@ -237,4 +237,34 @@
       <video:player_loc allow_embed="yes">https://www.youtube.com/embed/hic5LyxRj2U</video:player_loc>
     </video:video>
   </url>
+  <url>
+    <loc>https://amaresbigplanet.com/articles/christmas-songs-for-kids</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/mSSuLk20CJg/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Christmas Carols | Kids Christmas Music</video:title>
+      <video:description>A Christmas songs and carols compilation for kids from Amare's Big Planet.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube.com/embed/mSSuLk20CJg</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/gFS2Tkq6ib4/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Candy Wonderland | Christmas Dance &amp; Freeze Song for Kids</video:title>
+      <video:description>A Christmas sing-along with on-screen lyrics and a dance-and-freeze game.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube.com/embed/gFS2Tkq6ib4</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/kqL-3ggPg9Y/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Busy Little Elves | Christmas Action Song for Kids</video:title>
+      <video:description>Sing, clap and dance along with Santa's busy elves in the workshop.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube.com/embed/kqL-3ggPg9Y</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://img.youtube.com/vi/xsvg3BZwkWM/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Ho Ho Hey! | Kids Christmas Sing-Along Song with Lyrics</video:title>
+      <video:description>A Christmas night sing-along song with lyrics on screen.</video:description>
+      <video:player_loc allow_embed="yes">https://www.youtube.com/embed/xsvg3BZwkWM</video:player_loc>
+    </video:video>
+  </url>
 </urlset>

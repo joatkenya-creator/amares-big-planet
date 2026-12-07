@@ -438,6 +438,41 @@ export function HolidayCampaignView({ campaign, children }: HolidayCampaignViewP
         </div>
       </section>
 
+      {campaign.moreVideos && (
+        <section aria-labelledby="holiday-more-videos-heading" className="pb-14 sm:pb-20">
+          <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
+            <h2
+              id="holiday-more-videos-heading"
+              className="font-display text-3xl font-extrabold text-balance sm:text-4xl"
+            >
+              <span aria-hidden="true">{theme.emoji} </span>
+              {campaign.moreVideos.heading}
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-lg font-medium text-[var(--h-ink)]/80">
+              {campaign.moreVideos.body}
+            </p>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {campaign.moreVideos.videos.map((video) => (
+                <li key={video.videoId} className="rounded-[2rem] bg-white p-2 shadow-soft">
+                  <HolidayVideoPlayer videoId={video.videoId} title={video.title} />
+                  <h3 className="px-2 pt-3 pb-2 font-display text-xl font-extrabold">
+                    {video.title}
+                  </h3>
+                </li>
+              ))}
+            </ul>
+            {campaign.moreVideos.link && (
+              <a
+                href={campaign.moreVideos.link.href}
+                className="mt-8 inline-block font-bold text-[var(--h-secondary)] underline underline-offset-4"
+              >
+                {campaign.moreVideos.link.label} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </section>
+      )}
+
       {campaign.shop && (
         <section aria-labelledby="holiday-shop-heading" className="pb-14 sm:pb-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">
