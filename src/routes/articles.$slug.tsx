@@ -162,6 +162,18 @@ function ArticlePage() {
             {article.sections.map((section) => (
               <section key={section.heading}>
                 <h2 className="text-2xl font-extrabold">{section.heading}</h2>
+                {section.videoId && (
+                  <div className="mt-4 overflow-hidden rounded-2xl border border-[#d8eef7] bg-black shadow-lg">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${section.videoId}`}
+                      title={section.videoTitle ?? section.heading}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="aspect-video w-full border-0"
+                    />
+                  </div>
+                )}
                 <p className="mt-3 text-lg leading-8 text-[#4b5f75]">{section.body}</p>
               </section>
             ))}
@@ -172,6 +184,19 @@ function ArticlePage() {
           <aside className="mt-10 rounded-2xl bg-[#e8f8ff] p-5">
             <h2 className="text-xl font-extrabold">Parent tip</h2>
             <p className="mt-2 leading-7 text-[#395167]">{article.parentTip}</p>
+          </aside>
+        )}
+
+        {article.callout && (
+          <aside className="mt-8 rounded-2xl border-2 border-[#bbf7d0] bg-[#f0fdf4] p-5">
+            <h2 className="text-xl font-extrabold">{article.callout.heading}</h2>
+            <p className="mt-2 leading-7 text-[#395167]">{article.callout.body}</p>
+            <a
+              href={article.callout.href}
+              className="mt-4 inline-block rounded-full bg-[#15803d] px-5 py-2.5 font-extrabold text-white transition hover:bg-[#166534]"
+            >
+              {article.callout.linkLabel} <span aria-hidden="true">→</span>
+            </a>
           </aside>
         )}
 

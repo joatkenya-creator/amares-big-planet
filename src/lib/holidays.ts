@@ -104,6 +104,14 @@ export type HolidayCampaign = {
     /** Short line under the store buttons, e.g. "Perfect for the holiday break · ages 2–10". */
     note: string;
   };
+  /** Optional row of videos that are already out, shown under the main video. */
+  moreVideos?: {
+    heading: string;
+    body: string;
+    videos: Array<{ videoId: string; title: string }>;
+    /** Optional link under the row, e.g. to a Learning Hub article about the songs. */
+    link?: { label: string; href: string };
+  };
   /** Optional shop section between the video and the message, e.g. a Shopify collection. */
   shop?: {
     url: string;
@@ -153,6 +161,19 @@ export const holidayCampaigns: HolidayCampaign[] = [
     message: {
       heading: "Merry Christmas from Amare & the Gear Crew!",
       body: "Amare's Big Planet is getting ready for a cosy, sparkly Christmas adventure! Join us for a special holiday video made for curious young learners and families.",
+    },
+    moreVideos: {
+      heading: "Watch While You Wait",
+      body: "Our Christmas songs are already out! Sing, dance and freeze along with Amare and the Gear Crew.",
+      videos: [
+        { videoId: "gFS2Tkq6ib4", title: "Candy Wonderland" },
+        { videoId: "kqL-3ggPg9Y", title: "Busy Little Elves" },
+        { videoId: "xsvg3BZwkWM", title: "Ho Ho Hey!" },
+      ],
+      link: {
+        label: "Christmas song tips for parents and teachers",
+        href: "/articles/christmas-songs-for-kids",
+      },
     },
     shop: {
       url: "https://amares-big-planet.myshopify.com/collections/christmas-collection",

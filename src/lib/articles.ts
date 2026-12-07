@@ -14,12 +14,22 @@ export type Article = {
   sections: Array<{
     heading: string;
     body: string;
+    /** Optional YouTube video shown under this section's heading. */
+    videoId?: string;
+    videoTitle?: string;
   }>;
   learningGoals: string[];
   parentTip: string;
   body: string;
   emoji?: string;
   categoryColor?: string;
+  /** Optional box after the parent tip linking to another page on the site. */
+  callout?: {
+    heading: string;
+    body: string;
+    linkLabel: string;
+    href: string;
+  };
 };
 
 function articleBody(article: Pick<Article, "intro" | "sections" | "learningGoals" | "parentTip">) {
@@ -716,6 +726,78 @@ const countingArticle: Article = {
   body: "",
 };
 
+const christmasSongsArticle: Article = {
+  slug: "christmas-songs-for-kids",
+  title: "Christmas Songs for Kids: Carols to Sing Together This Holiday",
+  description: "Free Christmas songs for kids from Amare's Big Planet: Candy Wonderland, Busy Little Elves and Ho Ho Hey!, plus a Christmas carols compilation, with sing-along tips for families and classrooms.",
+  excerpt: "Free Christmas songs for kids from Amare's Big Planet: Candy Wonderland, Busy Little Elves and Ho Ho Hey!, plus a Christmas carols compilation, with sing-along tips for families and classrooms.",
+  category: "Music & Learning",
+  videoId: "mSSuLk20CJg",
+  videoTitle: "Christmas Carols | Kids Christmas Music",
+  readingTime: "5 min read",
+  readTime: "5 min read",
+  publishDate: "2026-12-07",
+  emoji: "🎄",
+  categoryColor: "#15803d",
+  keywords: [
+    "Christmas songs for kids",
+    "kids Christmas carols",
+    "Christmas music for preschool",
+    "Christmas sing along for toddlers",
+    "Christmas action songs for kids",
+    "freeze dance Christmas song",
+    "elf song for kids",
+  ],
+  intro: "Christmas is one of the best times of year to sing with little ones. The songs are cheerful, the words repeat, and everyone already feels like joining in. Press play on our Christmas carols compilation above for a cosy sing-along, or pick one of Amaré and the Gear Crew’s three Christmas songs below — each one gets kids singing, moving and listening in a different way.",
+  sections: [
+    {
+      heading: "Candy Wonderland: a dance-and-freeze Christmas game",
+      body: "Hop through the candy gates into a magical kingdom of lollipop trees, peppermint rivers and dancing gummy bears. The lyrics are on screen and the chorus is easy to shout along to: “Candy, candy, everywhere!” Near the end comes the dance break — wiggle like a gummy bear, jump like a jellybean, spin like a candy cane, then FREEZE like a sugar statue. Freezing on cue is a playful way to practise listening and self-control.",
+      videoId: "gFS2Tkq6ib4",
+      videoTitle: "Christmas Sing Along Song For Kids | Candy Wonderland | Dance & Freeze Song",
+    },
+    {
+      heading: "Busy Little Elves: an action song from Santa’s workshop",
+      body: "Santa’s elves are building teddies, trains, robots and rockets, wrapping every present with a bow and getting Santa ready for Christmas night. Kids follow along with the actions — wiggle like an elf, tiptoe like an elf, clap your hands and stomp your feet. It works well for circle time, a classroom brain break or burning off energy before a Christmas party, and captions on screen help everyone sing along.",
+      videoId: "kqL-3ggPg9Y",
+      videoTitle: "Christmas Song for Kids | Busy Little Elves | Santa's Workshop Dance Along",
+    },
+    {
+      heading: "Ho Ho Hey!: a Christmas night sing-along with lyrics",
+      body: "Jingle bells are flying by and Santa’s on his way in this brand-new Christmas song. The sing-along lyrics are on screen, so early readers can follow the words while younger children join in with “Ho! Ho! Hey!” Then it’s time to dance: shake your bells, wiggle your toes, clap to the left, clap to the right and stomp like Santa. It’s a lovely one for Christmas Eve.",
+      videoId: "xsvg3BZwkWM",
+      videoTitle: "Christmas Song! Ho Ho Hey! | Kids Christmas Sing-Along Song with Lyrics",
+    },
+    {
+      heading: "Why Christmas songs are good for little learners",
+      body: "Songs repeat words and phrases in a way children love, which helps new vocabulary stick. Clapping and stomping to the beat builds rhythm and coordination, and action songs ask children to listen and respond. Singing together also builds confidence — a child who knows the chorus feels proud to join in at a family gathering or a school party.",
+    },
+    {
+      heading: "Christmas music for sensitive ears",
+      body: "The holidays can be loud and busy, which is hard for some children, including many autistic and sensory-sensitive kids. Keep the volume low, tell your child before the music starts, and let them watch first and join in when they are ready. Freeze moments and quiet breaks give everyone a chance to reset, and it’s fine to stop after one song.",
+    },
+    {
+      heading: "Using these songs at a school or preschool party",
+      body: "Start with Busy Little Elves to get everyone moving, use Candy Wonderland as a freeze-dance game, and finish with Ho Ho Hey! as a sing-along. For a calmer moment, play part of the Christmas carols compilation while children have a snack or do a craft.",
+    },
+  ],
+  learningGoals: [
+    "Listening and following directions",
+    "Rhythm and beat",
+    "New Christmas vocabulary",
+    "Movement and coordination",
+    "Joining in with others",
+  ],
+  parentTip: "Pick two or three favourite songs and play them every day in December. By Christmas your child will know the words and can lead the family sing-along — and they’ll be so proud to show you.",
+  body: "",
+  callout: {
+    heading: "Our Christmas Adventure premieres on Christmas Eve",
+    body: "Join the countdown to our new Christmas video, set a reminder and browse cosy Christmas gifts for the whole family.",
+    linkLabel: "Go to the Christmas page",
+    href: "/special-holidays",
+  },
+};
+
 const mondayToSundayArticle: Article = {
   slug: "magical-monday-to-sunday-adventure",
   title: "A Magical Monday to Sunday Adventure",
@@ -785,6 +867,7 @@ export function articleImage(videoId: string) {
 }
 
 export const articles: Article[] = [
+  christmasSongsArticle,
   countingArticle,
   mondayToSundayArticle,
   autismSupportArticle,
@@ -808,6 +891,11 @@ export function getArticleBySlug(slug: string) {
 }
 
 const relatedArticleSlugs: Record<string, string[]> = {
+  "christmas-songs-for-kids": [
+    "sensory-friendly-songs-for-preschool-kids",
+    "how-music-helps-kids-learn",
+    "nursery-rhymes-why-they-matter",
+  ],
   "learn-to-count-21-to-30": [
     "abc-songs-for-preschool-kids",
     "how-music-helps-kids-learn",
