@@ -44,7 +44,7 @@ function buildCsp(nonce: string): string {
     // smaller security win than script-src delivers.
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
-    "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://res.cloudinary.com https://www.googletagmanager.com https://*.clarity.ms",
+    "img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://res.cloudinary.com https://cdn.shopify.com https://www.googletagmanager.com https://*.clarity.ms",
     "media-src 'self' https://res.cloudinary.com",
 
     // Limits where a script may send data, so a successful injection still

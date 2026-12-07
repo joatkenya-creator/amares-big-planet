@@ -24,6 +24,17 @@ import {
 export const YOUTUBE_SUBSCRIBE_URL = "https://www.youtube.com/@amaresbigplanet?sub_confirmation=1";
 const FALLBACK_MESSAGE = "Video coming soon. Check back later!";
 
+/** A Shopify CDN image at the given width. */
+function shopImage(url: string, width: number) {
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set("width", String(width));
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 // Big illustration beside the hero copy; filled from the theme's decoration list in order.
 const HERO_ART_SLOTS: DecorationSlot[] = [
   { className: "holiday-float bottom-[3%] left-[19%] w-[62%] [animation-duration:7s]" },
@@ -475,7 +486,9 @@ export function HolidayCampaignView({ campaign, children }: HolidayCampaignViewP
 
       {campaign.shop && (
         <section aria-labelledby="holiday-shop-heading" className="pb-14 sm:pb-20">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div
+            className={`mx-auto px-4 sm:px-6 ${campaign.shop.giftGroups ? "max-w-6xl" : "max-w-4xl"}`}
+          >
             <div className="rounded-[2rem] bg-[var(--h-secondary-soft)] px-6 py-10 text-center shadow-soft sm:px-14 sm:py-12">
               <h2
                 id="holiday-shop-heading"
@@ -487,6 +500,42 @@ export function HolidayCampaignView({ campaign, children }: HolidayCampaignViewP
               <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 font-medium sm:text-xl">
                 {campaign.shop.body}
               </p>
+              {campaign.shop.giftGroups?.map((group) => (
+                <div key={group.heading} className="mt-10 text-left">
+                  <h3 className="font-display text-2xl font-extrabold text-[var(--h-accent-strong)]">
+                    {group.heading}
+                  </h3>
+                  <ul className="mt-4 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
+                    {group.products.map((product) => (
+                      <li key={product.url}>
+                        <a
+                          href={withShopTracking(product.url, campaign)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group block h-full overflow-hidden rounded-[1.5rem] bg-white shadow-soft transition-transform hover:-translate-y-1 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[var(--h-secondary)]"
+                        >
+                          <img
+                            src={shopImage(product.image, 400)}
+                            srcSet={`${shopImage(product.image, 400)} 400w, ${shopImage(product.image, 800)} 800w`}
+                            sizes="(min-width: 1024px) 340px, 45vw"
+                            alt={product.imageAlt}
+                            width={400}
+                            height={400}
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-square w-full bg-white object-contain transition-transform duration-300 group-hover:scale-105"
+                          />
+                          <span className="block px-4 pt-3 font-bold leading-snug">{product.title}</span>
+                          <span className="block px-4 pt-1 pb-4 font-extrabold text-[var(--h-accent-strong)]">
+                            {product.price}
+                            <span className="sr-only"> (opens the shop in a new tab)</span>
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
               <a
                 href={withShopTracking(campaign.shop.url, campaign)}
                 target="_blank"
