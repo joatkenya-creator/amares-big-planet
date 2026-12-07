@@ -763,6 +763,27 @@ const mondayToSundayArticle: Article = {
   body: "",
 };
 
+/**
+ * When each draft article first went live (from the git history). Drafts not
+ * listed here were added on 26 May 2026.
+ */
+const DRAFT_PUBLISH_DATES: Record<string, string> = {
+  "autism-friendly-learning-videos-for-kids": "2026-05-25",
+  "sensory-friendly-songs-for-preschool-kids": "2026-05-25",
+  "nyimbo-za-watoto-kwa-kiswahili": "2026-06-08",
+  "body-parts-in-swahili-for-kids": "2026-06-08",
+  "how-to-turn-screen-time-into-active-learning": "2026-07-04",
+};
+
+/** Videos YouTube has no full-size (1280×720) thumbnail for. */
+const NO_MAXRES_THUMBNAIL = new Set(["8jCfqeT6iNc", "OYwPeUPu078", "eyEmlXfgIoA"]);
+
+/** The sharpest YouTube thumbnail available, for link previews and Google. */
+export function articleImage(videoId: string) {
+  const size = NO_MAXRES_THUMBNAIL.has(videoId) ? "hqdefault" : "maxresdefault";
+  return `https://img.youtube.com/vi/${videoId}/${size}.jpg`;
+}
+
 export const articles: Article[] = [
   countingArticle,
   mondayToSundayArticle,
@@ -773,7 +794,7 @@ export const articles: Article[] = [
     ...article,
     excerpt: article.description,
     readTime: article.readingTime,
-    publishDate: "May 26, 2026",
+    publishDate: DRAFT_PUBLISH_DATES[article.slug] ?? "2026-05-26",
     body: articleBody(article),
   })),
 ];
