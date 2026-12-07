@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { getArticle, getRelatedArticles } from "@/lib/articles";
+import { articleImage, getArticle, getRelatedArticles } from "@/lib/articles";
 import { SiteNav } from "@/components/SiteNav";
 
 const legacyArticleRedirects: Record<string, string> = {
@@ -43,7 +43,8 @@ export const Route = createFileRoute("/articles/$slug")({
       { property: "og:title", content: `${loaderData.title} | Amare's Big Planet` },
       { property: "og:description", content: loaderData.description },
       { property: "og:url", content: `https://amaresbigplanet.com/articles/${loaderData.slug}` },
-      { property: "og:image", content: `https://img.youtube.com/vi/${loaderData.videoId}/hqdefault.jpg` },
+      { property: "og:image", content: articleImage(loaderData.videoId) },
+      { name: "twitter:image", content: articleImage(loaderData.videoId) },
       { property: "og:type", content: "article" },
     ],
     links: [
@@ -58,7 +59,7 @@ export const Route = createFileRoute("/articles/$slug")({
           headline: loaderData.title,
           description: loaderData.description,
           keywords: loaderData.keywords,
-          image: `https://img.youtube.com/vi/${loaderData.videoId}/hqdefault.jpg`,
+          image: articleImage(loaderData.videoId),
           author: {
             "@type": "Organization",
             name: "Amare's Big Planet",
@@ -69,6 +70,23 @@ export const Route = createFileRoute("/articles/$slug")({
           },
           ...(toIsoDate(loaderData?.publishDate) ? { datePublished: toIsoDate(loaderData?.publishDate) } : {}),
           mainEntityOfPage: `https://amaresbigplanet.com/articles/${loaderData.slug}`,
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://amaresbigplanet.com/" },
+            { "@type": "ListItem", position: 2, name: "Learning Hub", item: "https://amaresbigplanet.com/articles" },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: loaderData.title,
+              item: `https://amaresbigplanet.com/articles/${loaderData.slug}`,
+            },
+          ],
         }),
       },
     ],
