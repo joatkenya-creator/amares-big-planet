@@ -118,6 +118,23 @@ export type HolidayCampaign = {
     heading: string;
     body: string;
     buttonLabel: string;
+    /**
+     * Optional product picks shown as photo cards above the button, in groups
+     * (e.g. "For Kids"). Prices are copied from the shop by hand: update them
+     * if they change. Use a photo of a colour the product is actually sold in.
+     */
+    giftGroups?: Array<{
+      heading: string;
+      products: Array<{
+        title: string;
+        /** As shown, e.g. "$34.99". */
+        price: string;
+        url: string;
+        /** Shopify CDN image URL (without a width; the page adds one). */
+        image: string;
+        imageAlt: string;
+      }>;
+    }>;
   };
   seo: {
     title: string;
@@ -180,6 +197,98 @@ export const holidayCampaigns: HolidayCampaign[] = [
       heading: "Christmas Gifts from Amare's Big Planet",
       body: "Cosy holiday hoodies and sweatshirts for the whole family, celebrating kindness, inclusion and being yourself.",
       buttonLabel: "Shop the Christmas Collection",
+      giftGroups: [
+        {
+          heading: "For Kids",
+          products: [
+            {
+              title: "Ho Ho Ho Kids Hoodie",
+              price: "$34.99",
+              url: "https://amares-big-planet.myshopify.com/products/ho-ho-ho-kids-christmas-hoodie-youth-holiday-sweatshirt-for-boys-girls",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/f45b895f-a8e1-4ea8-ba5d-90904f9060c7.webp?v=1792584386",
+              imageAlt: "Black kids' hoodie with Ho Ho Ho in festive red and green letters",
+            },
+            {
+              title: "Be Merry Be You Kids Hoodie",
+              price: "$34.99",
+              url: "https://amares-big-planet.myshopify.com/products/be-merry-be-you-kids-christmas-hoodie-autism-acceptance-youth-holiday-sweatshirt",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/7216338c-2cd6-461e-88c1-67aa5291d4e2.webp?v=1792584109",
+              imageAlt: "Black kids' hoodie with Be Merry Be You in colourful letter blocks",
+            },
+            {
+              title: "Different Orbit, Same Magic Kids Hoodie",
+              price: "$34.99",
+              url: "https://amares-big-planet.myshopify.com/products/different-orbit-same-magic-kids-christmas-hoodie-astronaut-youth-holiday-sweatshirt",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/153851cf-2229-4bb9-bc6d-55594bfd1609.webp?v=1792583904",
+              imageAlt: "Black kids' hoodie with an astronaut in a Santa hat and the words Different Orbit, Same Magic",
+            },
+          ],
+        },
+        {
+          heading: "Christmas T-Shirts",
+          products: [
+            {
+              title: "Ho Ho Ho Kids T-Shirt",
+              price: "$22.99",
+              url: "https://amares-big-planet.myshopify.com/products/ho-ho-ho-kids-christmas-t-shirt-festive-holiday-tee-for-boys-girls",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/7954f1a8-9e60-4c58-969e-bca575b9f83a.webp?v=1792583657",
+              imageAlt: "Red kids' T-shirt with Ho Ho Ho in festive red and green letters",
+            },
+            {
+              title: "It's Okay to Be Different Kids T-Shirt",
+              price: "$22.99",
+              url: "https://amares-big-planet.myshopify.com/products/its-okay-to-be-different-kids-christmas-t-shirt-inclusion-kindness-holiday-tee",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/b51b2044-1060-4c1c-a7e7-a190379b2405.webp?v=1792581706",
+              imageAlt: "Pink kids' T-shirt with a Christmas tree, gingerbread man, snowman and gifts and the words It's Okay to Be Different",
+            },
+            {
+              title: "Merry & Bright My Way Kids T-Shirt",
+              price: "$22.99",
+              url: "https://amares-big-planet.myshopify.com/products/merry-bright-my-way-kids-christmas-t-shirt-neurodiversity-infinity-lights-tee",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/7b992492-a239-4620-b975-10e061bcace2.webp?v=1792583521",
+              imageAlt: "Green kids' T-shirt with a rainbow infinity symbol and the words Merry & Bright My Way",
+            },
+          ],
+        },
+        {
+          heading: "Matching Family",
+          products: [
+            {
+              title: "Merry & Bright MAMA Tank Top",
+              price: "$27.99",
+              url: "https://amares-big-planet.myshopify.com/products/christmas-mama-tank-top-merry-bright",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/6911e323-2bf0-4be0-9f0c-bdc041191295.webp?v=1793356385",
+              imageAlt: "White tank top with Merry & Bright MAMA in gingerbread-style letters",
+            },
+            {
+              title: "Merry & Bright MINI Tank Top",
+              price: "$27.99",
+              url: "https://amares-big-planet.myshopify.com/products/christmas-mini-tank-top-merry-bright",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/f4eee21a-4f19-4494-afad-d96f6d5a2d4e.webp?v=1793358103",
+              imageAlt: "Black tank top with Merry & Bright MINI in gingerbread-style letters",
+            },
+            {
+              title: "Merry & Bright DAD Long Sleeve Tee",
+              price: "$27.99",
+              url: "https://amares-big-planet.myshopify.com/products/merry-bright-dad-christmas-long-sleeve-t-shirt",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/c6dc6f26-f93a-4462-98ba-abe654de0645.webp?v=1793955526",
+              imageAlt: "White long sleeve T-shirt with Merry & Bright DAD in gingerbread-style letters",
+            },
+          ],
+        },
+        {
+          heading: "For Teachers",
+          products: [
+            {
+              title: "Santa's Favorite SPED Teacher Hoodie",
+              price: "$44.99",
+              url: "https://amares-big-planet.myshopify.com/products/santas-favorite-sped-teacher-hoodie-special-education-teacher-christmas-gift",
+              image: "https://cdn.shopify.com/s/files/1/0768/1494/2380/files/8e1f5131-bda5-43f4-bf34-aa6592ac24ce.webp?v=1794906945",
+              imageAlt: "White hoodie with a smiling apple in a Santa hat and the words Santa's Favorite SPED Teacher",
+            },
+          ],
+        },
+      ],
     },
     gameCard: {
       heading: "A Free Gift for the Holidays",
